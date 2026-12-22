@@ -1,0 +1,25 @@
+{
+  "artifact_kind": "logical_architecture_not_an_n8n_import",
+  "source": "observed workflow editor and reported execution history",
+  "workflows": [
+    {
+      "name": "Job Monitor",
+      "trigger": ["Every 2 Hours (configured)", "Manual Test"],
+      "nodes": ["Channel List", "Fetch Channel Page", "Extract Posts", "Filter Relevant Vacancies", "Skip Already Saved Posts", "Save Vacancy", "Format Vacancy Alert", "Send Telegram Alert"],
+      "configured_source_count": 6,
+      "storage_schema": ["id", "channel", "post_url", "post_text", "published_at", "matched_categories", "collected_at"],
+      "notification_destination": "private owner chat (not included)"
+    },
+    {
+      "name": "Career Assistant",
+      "trigger": ["Gmail Trigger", "Webhook"],
+      "observed_capabilities": ["Filter career messages", "Filter job offers from Gmail", "Send Telegram notification"],
+      "note": "Logical view; credential references and private account data not included."
+    },
+    {
+      "name": "Job Monitor Error Alerts",
+      "nodes": ["On Workflow Error", "Send Error Alert"],
+      "note": "Simulated failure delivery tested; genuine failure remains an acceptance check."
+    }
+  ]
+}
